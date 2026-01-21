@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Executive Design Enhancements */
+@layer base {
+  body {
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  .executive-card {
+    @apply bg-gradient-to-br from-white to-slate-50 rounded-xl shadow-lg border border-slate-200 hover:shadow-2xl transition-all duration-300 hover:scale-[1.02];
+  }
+  
+  .executive-button {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-xl font-semibold shadow-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-200 hover:from-blue-700 hover:to-purple-700;
+  }
+  
+  .executive-input {
+    @apply border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent shadow-sm transition-all duration-200 hover:border-slate-400;
+  }
+  
+  .metric-card {
+    @apply bg-gradient-to-br from-white to-slate-50 rounded-xl p-6 shadow-lg border border-slate-200 hover:shadow-2xl transition-all duration-300 hover:scale-[1.02];
+  }
+}
+
+/* Touchscreen keyboard support */
+@layer base {
+  /* Ensure input fields trigger virtual keyboard on touch devices */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="tel"],
+  input[type="url"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  textarea,
+  select {
+    /* Force input mode for better mobile keyboard */
+    -webkit-user-select: text;
+    user-select: text;
+    /* Prevent zoom on iOS */
+    font-size: 16px;
+  }
+  
+  /* Specific input modes for different field types */
+  input[type="number"] {
+    inputmode: numeric;
+  }
+  
+  input[type="tel"] {
+    inputmode: tel;
+  }
+  
+  input[type="email"] {
+    inputmode: email;
+  }
+  
+  input[type="url"] {
+    inputmode: url;
+  }
+  
+  input[type="search"] {
+    inputmode: search;
+  }
+  
+  /* Ensure proper focus styles for touch devices */
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+  }
+  
+  /* Better touch targets */
+  button,
+  input,
+  textarea,
+  select {
+    min-height: 48px; /* Improved touch target */
+  }
+  
+  /* Prevent text selection on buttons and non-input elements */
+  button,
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  /* Custom scrollbar for webkit browsers */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 6px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    border-radius: 6px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+  }
+}
+
+/* Custom styles for better mobile experience */
+@layer utilities {
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+  
+  .keyboard-numeric {
+    inputmode: numeric;
+    pattern: "[0-9]*";
+  }
+  
+  .keyboard-decimal {
+    inputmode: decimal;
+    pattern: "[0-9]*\.?[0-9]*";
+  }
+  
+  .keyboard-tel {
+    inputmode: tel;
+    pattern: "[0-9\-\+\s\(\)]*";
+  }
+  
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.8);
+  }
+  
+  .executive-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .executive-shadow {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
